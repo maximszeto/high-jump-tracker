@@ -160,5 +160,6 @@ def goalCalculation(goal, pb):
 
 def convertFtToM(feet, inches):
     result = (feet * 0.3048) + (inches * 0.0254)
+    result = round(result, 2)
     return result
     
