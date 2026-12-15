@@ -6,7 +6,7 @@ app = Flask(__name__)
 
 @app.route("/", methods=["GET", "POST"])
 def home():
-    if request.method == "POST":
+    if request.method == "POST" and request.form.get("enter-feet-conv") == "feet":
         try:
             raw_feet = request.form.get("feet")
             raw_inches = request.form.get("inches")
@@ -20,7 +20,20 @@ def home():
 
         except ValueError:
             return render_template("index.html")
-            
+        
+    if request.method == "POST" and request.form.get("enter-meters-conv") == "meters":
+        try:
+            raw_meters = request.form.get("meters")
+            if type(raw_meters) == int or float:
+                real_meters = float(raw_meters)
+                feet, inches = calculations.convertMtoFt(real_meters)
+                print(feet, inches)
+
+            return render_template("index.html", feet=feet, inches= inches)
+
+        except ValueError:
+            return render_template("index.html")
+
     return render_template("index.html", meters=None)
     
 @app.route("/stats", methods=["GET", "POST"])

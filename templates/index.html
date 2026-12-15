@@ -27,7 +27,7 @@
                     Inches: 
                     <input type="text" name="inches"/>
                 </label>
-                <button type="submit">Submit</button>
+                <button type="submit" name="enter-feet-conv" value = "feet">Submit</button>
             </form>
 
             
@@ -40,8 +40,25 @@
             <p>Your inputted measurements are equal to {{ meters }} meters</p>
 
             {% endif %}
-        
+       
+            <form action="/" method="post">
+                <p>Meters to feet conversion</p>
+                <label>
+                    Meters
+                    <input type="text" name="meters">
+                </label>
+                <button type="submit" name="enter-meters-conv" value="meters">Submit</button>
+            </form>
 
+            {% if feet == None or inches == None %}
+            
+            <p>Please input measurements</p>
+            
+            {% else %}
+
+            <p>Your inputted measurements are equal to {{feet}}'{{inches}}"</p>
+
+            {% endif %}
         </div>
     </body>
 </html>

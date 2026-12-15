@@ -2,6 +2,7 @@
 import time
 import json
 from . import database
+import math
 
 #id = 1
 
@@ -162,4 +163,10 @@ def convertFtToM(feet, inches):
     result = (feet * 0.3048) + (inches * 0.0254)
     result = round(result, 2)
     return result
-    
+
+def convertMtoFt(meters):
+    total_feet = meters * 3.28084
+    feet_floor = math.floor(total_feet)
+    inches = round((total_feet - feet_floor), 2)
+    inches = round((inches * 12), 2)
+    return feet_floor, inches
